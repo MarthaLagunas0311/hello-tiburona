@@ -1,4 +1,4 @@
-<h1 align="center">🦈 Hello Tiburona — Contrato Soroban Profesional</h1>
+<h1 align="center">🦈 Hello Tiburona — Contrato Soroban </h1>
 
 <p align="center">
   <strong>Proyecto CÓDIGO FUTURA · Clase 4</strong><br>
