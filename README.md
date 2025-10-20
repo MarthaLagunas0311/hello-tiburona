@@ -1,21 +1,90 @@
-# Soroban Project
+<h1 align="center">🦈 Hello Tiburona — Contrato Soroban Profesional</h1>
 
-## Project Structure
+<p align="center">
+  <strong>Proyecto CÓDIGO FUTURA · Clase 4</strong><br>
+  <strong>Autora:</strong> Martha Delgado<br>
+  <strong>Equipo:</strong> 20 · <strong>Fecha:</strong> 19 de Octubre 2025
+</p>
 
-This repository uses the recommended structure for a Soroban project:
-```text
-.
-├── contracts
-│   └── hello_world
-│       ├── src
-│       │   ├── lib.rs
-│       │   └── test.rs
-│       └── Cargo.toml
+---
+
+## 📘 Descripción del Proyecto
+
+Este proyecto implementa un **contrato inteligente profesional** en **Soroban (Rust)** llamado `Hello Tiburona`.  
+El objetivo fue evolucionar de un simple “Hello World” hacia un contrato **production-ready**, con:
+
+- ✅ Manejo de errores con `#[contracterror]`  
+- ⚙️ Estructura de storage optimizada con `DataKey`  
+- 🧠 Validaciones de entrada con `String`  
+- 🔒 Control de acceso por `Address (admin)`  
+- ⏳ Gestión de TTL (Time To Live)  
+- 🧪 Tests unitarios con `soroban-sdk::testutils`
+
+---
+
+## 🧩 Estructura del Proyecto
+
+contracts/
+└── hello-world/
+├── src/
+│ ├── lib.rs
+│ └── test.rs
 ├── Cargo.toml
-└── README.md
-```
+├── Makefile
+└── target/
+└── wasm32-unknown-unknown/
+├── hello_tiburona.wasm
+└── hello_tiburona.optimized.wasm
 
-- New Soroban contracts can be put in `contracts`, each in their own directory. There is already a `hello_world` contract in there to get you started.
-- If you initialized this project with any other example contracts via `--with-example`, those contracts will be in the `contracts` directory as well.
-- Contracts should have their own `Cargo.toml` files that rely on the top-level `Cargo.toml` workspace for their dependencies.
-- Frontend libraries can be added to the top-level directory as well. If you initialized this project with a frontend template via `--frontend-template` you will have those files already included.
+---
+
+## ⚙️ Funciones Principales
+
+| 🧩 Función | 📝 Descripción | 🗃️ Storage | 🔁 Retorno |
+|-------------|----------------|-------------|-------------|
+| `initialize(env, admin)` | Inicializa el contrato y define el administrador | Instance | `Result<(), Error>` |
+| `hello(env, usuario, nombre)` | Guarda saludo validado por usuario | Persistent + Instance | `Result<Symbol, Error>` |
+| `get_contador(env)` | Retorna la cantidad total de saludos | Instance | `u32` |
+| `get_ultimo_saludo(env, usuario)` | Retorna el último saludo de un usuario | Persistent | `Option<String>` |
+| `reset_contador(env, caller)` | Permite al admin reiniciar el contador | Instance | `Result<(), Error>` |
+
+---
+
+## 💥 Errores Personalizados
+
+| Código | Error | Descripción |
+|---------|--------|-------------|
+| `1` | `NombreVacio` | El campo nombre está vacío |
+| `2` | `NombreMuyLargo` | El nombre excede 32 caracteres |
+| `3` | `NoAutorizado` | Llamada no realizada por el admin |
+| `4` | `NoInicializado` | Contrato aún no inicializado |
+
+---
+
+## 🧪 Resultados de Tests
+
+```bash
+cargo test
+Salida esperada:
+
+running 6 tests
+test_initialize ... ok
+test_no_reinicializar ... ok
+test_hello_exitoso ... ok
+test_nombre_vacio ... ok
+test_reset_solo_admin ... ok
+test_reset_no_autorizado ... ok
+
+
+Todos los tests pasaron exitosamente.
+
+🏗️ Comandos de Build
+cargo build --target wasm32-unknown-unknown --release
+
+soroban contract optimize --wasm target/wasm32-unknown-unknown/release/hello_tiburona.wasm
+
+🧠 Reflexión
+
+“Este contrato me ayudó a comprender la lógica completa detrás de Soroban y Rust,
+desde la inicialización hasta la persistencia de datos. Una gran experiencia de código real.” 
+<h3 align="center">✨ Proyecto final — Hello Tiburona 🦈</h3>
