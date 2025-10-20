@@ -8,17 +8,17 @@
 
 ---
 
-## 📘 Descripción del Proyecto
+## Descripción del Proyecto
 
 Este proyecto implementa un **contrato inteligente profesional** en **Soroban (Rust)** llamado `Hello Tiburona`.  
 El objetivo fue evolucionar de un simple “Hello World” hacia un contrato **production-ready**, con:
 
-- ✅ Manejo de errores con `#[contracterror]`  
-- ⚙️ Estructura de storage optimizada con `DataKey`  
-- 🧠 Validaciones de entrada con `String`  
-- 🔒 Control de acceso por `Address (admin)`  
-- ⏳ Gestión de TTL (Time To Live)  
-- 🧪 Tests unitarios con `soroban-sdk::testutils`
+- Manejo de errores con `#[contracterror]`  
+- Estructura de storage optimizada con `DataKey`  
+- Validaciones de entrada con `String`  
+- Control de acceso por `Address (admin)`  
+- Gestión de TTL (Time To Live)  
+- Tests unitarios con `soroban-sdk::testutils`
 
 ---
 
@@ -83,8 +83,13 @@ cargo build --target wasm32-unknown-unknown --release
 
 soroban contract optimize --wasm target/wasm32-unknown-unknown/release/hello_tiburona.wasm
 
-🧠 Reflexión
+ Reflexión
 
 “Este contrato me ayudó a comprender la lógica completa detrás de Soroban y Rust,
-desde la inicialización hasta la persistencia de datos. Una gran experiencia de código real.” 
+desde la inicialización hasta la persistencia de datos. Una gran experiencia de código real.”
+<p align="center">
+  <img src="https://img.shields.io/badge/build-passing-brightgreen?style=for-the-badge" alt="Build Passing" />
+  <img src="https://img.shields.io/badge/language-Rust-orange?style=for-the-badge" alt="Language Rust" />
+  <img src="https://img.shields.io/badge/status-completed-blue?style=for-the-badge" alt="Status Completed" />
+</p>
 <h3 align="center">✨ Proyecto final — Hello Tiburona 🦈</h3>
